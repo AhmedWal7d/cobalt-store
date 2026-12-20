@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import ProductArt from '../components/ProductArt.jsx';
+import ProductImage from '../components/ProductImage.jsx';
 import { money, useLang } from '../i18n.jsx';
 import { useShop } from '../store.jsx';
 
@@ -31,7 +31,7 @@ export default function Cart() {
           {cart.map((line) => (
             <div key={line.productId} className="cart-line">
               <Link to={`/product/${line.slug}`} className="cart-thumb">
-                <ProductArt hue={line.hue} category={line.category} compact label={line.name} />
+                <ProductImage product={line} name={line.name} compact />
               </Link>
               <div className="cart-line-body">
                 <Link to={`/product/${line.slug}`} className="cart-line-name">{line.name}</Link>

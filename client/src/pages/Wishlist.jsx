@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import ProductArt from '../components/ProductArt.jsx';
+import ProductImage from '../components/ProductImage.jsx';
 import { money, useLang } from '../i18n.jsx';
 import { useShop } from '../store.jsx';
 
@@ -34,7 +34,7 @@ export default function Wishlist() {
         {wishlist.map((item) => (
           <div key={item.productId} className="wish-row">
             <Link to={`/product/${item.slug}`} className="wish-thumb">
-              <ProductArt hue={item.hue} category={item.category} compact label={item.name} />
+              <ProductImage product={item} name={item.name} compact />
             </Link>
             <div className="wish-body">
               <Link to={`/product/${item.slug}`} className="wish-name">{item.name}</Link>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 import ProductArt, { CATEGORY_GLYPH } from '../components/ProductArt.jsx';
+import ProductImage from '../components/ProductImage.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { catName, money, nameOf, taglineOf, useLang } from '../i18n.jsx';
 
@@ -14,7 +15,7 @@ export default function Home() {
 
   useEffect(() => {
     let alive = true;
-    Promise.all([api.categories(), api.products({ limit: 60 })])
+    Promise.all([api.categories(), api.products({ limit: 100 })])
       .then(([cats, res]) => {
         if (!alive) return;
         setCategories(cats);
@@ -66,7 +67,7 @@ export default function Home() {
                 ))}
               </div>
               <Link to={`/product/${hero.slug}`}>
-                <ProductArt hue={hero.hue} category={hero.category} label={nameOf(hero, lang)} />
+                <ProductImage product={hero} name={nameOf(hero, lang)} />
                 <div className="hero-card-body">
                   <span className="brand">{hero.brand}</span>
                   <strong>{nameOf(hero, lang)}</strong>

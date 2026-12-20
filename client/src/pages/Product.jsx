@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
-import ProductArt from '../components/ProductArt.jsx';
+import ProductImage from '../components/ProductImage.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { catName, descOf, money, nameOf, taglineOf, useLang } from '../i18n.jsx';
 import { useShop } from '../store.jsx';
@@ -48,12 +48,7 @@ export default function Product() {
 
       <div className="product">
         <div className="product-media">
-          <ProductArt hue={product.hue} category={product.category} icon={product.icon} label={name} />
-          <div className="thumbs">
-            {[0, 22, -18].map((shift) => (
-              <div key={shift} className="thumb"><ProductArt hue={product.hue + shift} category={product.category} compact label="" /></div>
-            ))}
-          </div>
+          <ProductImage product={product} name={name} />
         </div>
 
         <div className="product-info">

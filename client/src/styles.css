@@ -366,3 +366,16 @@ html[dir='rtl'] .toast { transform: translateX(50%); }
   .editorial { padding: 22px; }
   .editorial-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
 }
+
+/* real product photos */
+.photo { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; background: var(--panel); }
+.photo-sm { width: 74px; height: 74px; border-radius: 12px; }
+.product-media .photo { border-radius: 26px; }
+.hero-panel .photo { border-radius: 22px; }
+
+/* header fits at laptop widths */
+.who { white-space: nowrap; }
+@media (max-width: 1560px) {
+  .header-inner { gap: 12px; }
+  .search { max-width: 430px; }
+}
