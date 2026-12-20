@@ -380,3 +380,12 @@ html[dir='rtl'] .toast { transform: translateX(50%); }
   .header-inner { gap: 12px; }
   .search { max-width: 430px; }
 }
+
+.credits-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 8px; }
+.credit-row { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #eee3d2; border-radius: 14px; padding: 10px; }
+.credit-thumb img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; display: block; }
+.credit-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.credit-body strong { font-size: 15px; color: #0e3a46; }
+.credit-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.credit-links a { font-size: 13px; color: #b4553a; text-decoration: none; }
+.credit-links a:hover { text-decoration: underline; }

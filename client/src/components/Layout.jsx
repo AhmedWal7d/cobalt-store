@@ -104,6 +104,7 @@ export default function Layout({ children }) {
             <span>{t('footer.delivery')}</span>
             <span>{t('footer.returns')}</span>
             <span>support@cobalt.store</span>
+            <Link to="/credits">{t('footer.credits')}</Link>
           </div>
         </div>
         <div className="footer-base">

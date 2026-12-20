@@ -59,7 +59,7 @@ const DICT = {
     'footer.about': 'كوبالت متجر إلكتروني صغير مبني كامل بـ Express وReact: كتالوج حقيقي، طلبات، ولوحة أدمن.',
     'footer.shop': 'التسوق', 'footer.account': 'الحساب', 'footer.help': 'مساعدة', 'footer.orders': 'طلباتي',
     'footer.wishlist': 'المفضلة', 'footer.admin': 'لوحة الأدمن', 'footer.delivery': 'توصيل ٢-٥ أيام عمل',
-    'footer.returns': 'إرجاع خلال ١٤ يوم', 'footer.rights': 'متجر تجريبي، مفيش مدفوعات حقيقية.',
+    'footer.credits': 'حقوق الصور', 'footer.returns': 'إرجاع خلال ١٤ يوم', 'footer.rights': 'متجر تجريبي، مفيش مدفوعات حقيقية.',
     'misc.loading': 'بيتم التحميل…', 'misc.notFound': 'الصفحة غير موجودة', 'misc.home': 'الرئيسية',
     'misc.error': 'حصل خطأ', 'misc.lang': 'English', 'misc.currency': 'ج.م'
   },
@@ -121,7 +121,7 @@ const DICT = {
     'footer.about': 'Cobalt is a small storefront built end to end with Express and React: a real catalogue, orders, and an admin desk.',
     'footer.shop': 'Shop', 'footer.account': 'Account', 'footer.help': 'Help', 'footer.orders': 'My orders',
     'footer.wishlist': 'Wishlist', 'footer.admin': 'Admin desk', 'footer.delivery': 'Delivery in 2-5 working days',
-    'footer.returns': 'Returns within 14 days', 'footer.rights': 'Demo store, no real payments are taken.',
+    'footer.credits': 'Image credits', 'footer.returns': 'Returns within 14 days', 'footer.rights': 'Demo store, no real payments are taken.',
     'misc.loading': 'Loading…', 'misc.notFound': 'Page not found', 'misc.home': 'Home',
     'misc.error': 'Something went wrong', 'misc.lang': 'العربية', 'misc.currency': 'EGP'
   }
