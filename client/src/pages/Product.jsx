@@ -60,16 +60,16 @@ export default function Product() {
           <span className="brand">{product.brand}</span>
           <h1>{name}</h1>
           <p className="tagline">{taglineOf(product, lang)}</p>
-          <div className="rating-row">
+          <div className="rating-row" dir="ltr">
             <span className="stars">★★★★★</span>
             <b>{product.rating.toFixed(1)}</b>
-            <span className="muted">({product.reviews} {t('product.reviews')})</span>
+            <span className="muted">({product.reviews})</span>
           </div>
 
           <div className="price-row">
             <span className="price big">{money(product.price, lang)}</span>
             {product.compareAt ? <s>{money(product.compareAt, lang)}</s> : null}
-            {off > 0 ? <span className="pill pill-off" style={{ position: 'static' }}>{t('product.save_pct')} {off}%</span> : null}
+            {off > 0 ? <span className="pill pill-off" style={{ position: 'static' }}>{t('product.save_pct')} <span dir="ltr">{off}%</span></span> : null}
           </div>
 
           <p className={soldOut ? 'stock out' : product.stock <= 15 ? 'stock low' : 'stock'}>

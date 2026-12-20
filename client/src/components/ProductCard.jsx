@@ -15,7 +15,7 @@ export default function ProductCard({ product }) {
       <Link to={`/product/${product.slug}`} className="card-media">
         <ProductArt hue={product.hue} category={product.category} label={name} />
         {product.badge === 'new' ? <span className="pill pill-new">{t('home.new')}</span> : null}
-        {off > 0 ? <span className="pill pill-off">-{off}%</span> : null}
+        {off > 0 ? <span className="pill pill-off" dir="ltr">-{off}%</span> : null}
       </Link>
       <button
         type="button"
@@ -31,7 +31,7 @@ export default function ProductCard({ product }) {
       <div className="card-body">
         <div className="card-top">
           <span className="brand">{product.brand}</span>
-          <span className="rating"><i>★</i> <b>{product.rating.toFixed(1)}</b> ({product.reviews})</span>
+          <span className="rating" dir="ltr"><i>★</i> <b>{product.rating.toFixed(1)}</b> ({product.reviews})</span>
         </div>
         <Link to={`/product/${product.slug}`} className="card-title">{name}</Link>
         <p className="card-tagline">{taglineOf(product, lang)}</p>

@@ -39,7 +39,7 @@ export default function Wishlist() {
             <div className="wish-body">
               <Link to={`/product/${item.slug}`} className="wish-name">{item.name}</Link>
               <span className="muted small">{item.tagline}</span>
-              <span className="rating small"><i>★</i> <b>{Number(item.rating).toFixed(1)}</b></span>
+              <span className="rating small" dir="ltr"><i>★</i> <b>{Number(item.rating).toFixed(1)}</b></span>
             </div>
             <div className="wish-price">
               {money(item.price, lang)}
