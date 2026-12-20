@@ -48,7 +48,7 @@ export default function Product() {
 
       <div className="product">
         <div className="product-media">
-          <ProductArt hue={product.hue} category={product.category} label={name} />
+          <ProductArt hue={product.hue} category={product.category} icon={product.icon} label={name} />
           <div className="thumbs">
             {[0, 22, -18].map((shift) => (
               <div key={shift} className="thumb"><ProductArt hue={product.hue + shift} category={product.category} compact label="" /></div>

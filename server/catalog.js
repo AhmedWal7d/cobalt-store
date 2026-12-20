@@ -135,6 +135,21 @@ const DESCRIPTIONS = {
   'smart-home': ['Sets up in the app in a couple of minutes and keeps working when the internet does not.','يتظبط في التطبيق في دقيقتين ويكمل شغل لو النت قطع.']
 };
 
+const ICON_RULES = {
+  audio: [[/buds|earbud|sleep/i, 'earbuds'], [/speaker|boom|party|soundbar|sub/i, 'speaker'], [/mic|dac|amp|turntable|monitor/i, 'mic']],
+  wearables: [[/ring/i, 'ring'], [/band|strap|bracelet|clip|charger|dock|sleep/i, 'band']],
+  computing: [[/view|monitor|screen/i, 'monitor'], [/keyboard|mouse|dock|hub|drive|stand/i, 'keyboard']],
+  mobile: [[/tab|pad|tablet/i, 'tablet']],
+  gaming: [[/handheld|switch|console|portable/i, 'handheld']],
+  'smart-home': [[/bulb|light|lamp|strip/i, 'bulb'], [/cam|camera|doorbell/i, 'camera']]
+};
+
+function iconFor(category, nameEn) {
+  const list = ICON_RULES[category] || [];
+  for (const [re, icon] of list) if (re.test(nameEn)) return icon;
+  return null;
+}
+
 export function buildCatalogue() {
   const categories = CATEGORIES.map(([slug, name, nameAr, blurb, blurbAr, icon, hue]) => ({
     slug, name, nameAr, blurb, blurbAr, icon, hue
@@ -163,6 +178,7 @@ export function buildCatalogue() {
       descriptionEn: DESCRIPTIONS[category][0],
       specs: SPECS[category].map(([k, kAr], idx) => ({ k, kAr, v: VALUES[category][idx][0], vAr: VALUES[category][idx][1] })),
       hue: cat[6],
+      icon: iconFor(category, nameEn) || cat[5],
       createdAt: new Date(Date.now() - (ROWS.length - i) * 36e5).toISOString()
     };
   });

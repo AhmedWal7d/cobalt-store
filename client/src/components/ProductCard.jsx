@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
   return (
     <article className="card">
       <Link to={`/product/${product.slug}`} className="card-media">
-        <ProductArt hue={product.hue} category={product.category} label={name} />
+        <ProductArt hue={product.hue} category={product.category} icon={product.icon} label={name} />
         {product.badge === 'new' ? <span className="pill pill-new">{t('home.new')}</span> : null}
         {off > 0 ? <span className="pill pill-off" dir="ltr">-{off}%</span> : null}
       </Link>
