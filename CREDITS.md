@@ -94,7 +94,7 @@ those products use the store's own drawn icon instead.
 | Vanti Kids Watch (ساعة فانتي للأطفال) | `vanti-kids-watch.jpg` | Diego Sanguinetti | https://commons.wikimedia.org/wiki/File:Manual_Telegram_Messenger.pdf | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Vanti Nylon Strap (سوار فانتي نايلون) | `vanti-strap-nylon.jpg` | J. Lunau | https://commons.wikimedia.org/wiki/File:Junghans_Mega.jpg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | Vanti Sleep Band (فانتي سليب باند) | `vanti-sleep-band.jpg` | Circle of Anthony van Dyck | https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_(Circle_of)-_Diana_y_una_ninfa_sorprendidas_por_un_s%C3%A1tiro,_1622-1627.jpg | [Public domain]() |
-| Vanti Steel Bracelet (سوار فانتي ستيل) | `vanti-watch-steel.jpg` | Unknown artistUnknown artist | https://commons.wikimedia.org/wiki/File:Gold_and_steel_watch_chain_Chatelaine,_19th_century_(CH_18325499).jpg | [Public domain]() |
+| Vanti Steel Bracelet (سوار فانتي ستيل) | `vanti-watch-steel.jpg` | Unknown artist | https://commons.wikimedia.org/wiki/File:Gold_and_steel_watch_chain_Chatelaine,_19th_century_(CH_18325499).jpg | [Public domain]() |
 
 Products shown with the drawn icon instead of a photo: Kestrel Boom Mini, Sena Car Mount,
 Sena Screen Guard, Rift Gamepad Charger, Rift Stream Mic, Sena Power 20K, Sena Power Slim.

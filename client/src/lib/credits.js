@@ -835,7 +835,7 @@ export default [
   "file": "vanti-watch-steel.jpg",
   "nameEn": "Vanti Steel Bracelet",
   "nameAr": "سوار فانتي ستيل",
-  "creator": "Unknown artistUnknown artist",
+  "creator": "Unknown artist",
   "source": "https://commons.wikimedia.org/wiki/File:Gold_and_steel_watch_chain_Chatelaine,_19th_century_(CH_18325499).jpg",
   "license": "Public domain",
   "licenseUrl": ""
