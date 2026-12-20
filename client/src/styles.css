@@ -105,7 +105,7 @@ main { flex: 1; }
 .hero-actions { display: flex; gap: 12px; margin: 22px 0 24px; flex-wrap: wrap; }
 .hero-trust { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); }
 .hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
-.hero-panel { position: relative; background: var(--panel); border-radius: 28px; padding: 16px; box-shadow: var(--shadow); max-width: 520px; margin-inline-start: auto; }
+.hero-panel { position: relative; background: var(--panel); border-radius: 28px; padding: 16px; box-shadow: var(--shadow); width: 100%; }
 .hero-panel .art { border-radius: 22px; }
 .hero-tabs { position: absolute; top: 34px; inset-inline-end: 34px; display: flex; gap: 6px; background: rgba(255, 253, 249, 0.92); border-radius: 999px; padding: 5px; box-shadow: var(--shadow-sm); }
 .hero-tab { border: 0; background: none; font: inherit; font-size: 12px; font-weight: 700; color: var(--ink-2); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
@@ -113,7 +113,7 @@ main { flex: 1; }
 .hero-card-body { display: flex; flex-direction: column; gap: 2px; padding: 14px 8px 4px; }
 .hero-card-body strong { font-size: 18px; }
 .hero-card-body .price { margin-top: 4px; font-size: 18px; }
-.hero-badge { position: absolute; bottom: 30px; inset-inline-start: 30px; background: var(--white); border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow-sm); font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.hero-badge { position: absolute; top: 34px; inset-inline-start: 34px; background: var(--white); border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow-sm); font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .hero-badge span { color: var(--muted); font-weight: 600; font-size: 11.5px; display: block; }
 
 /* ---------- sections ---------- */
