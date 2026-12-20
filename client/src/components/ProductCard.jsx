@@ -3,8 +3,9 @@ import ProductArt from './ProductArt.jsx';
 import { money, useShop } from '../store.jsx';
 
 export default function ProductCard({ product }) {
-  const { addToCart } = useShop();
+  const { addToCart, toggleWishlist, isWishlisted } = useShop();
   const off = product.compareAt ? Math.round((1 - product.price / product.compareAt) * 100) : 0;
+  const saved = isWishlisted(product.id);
   return (
     <article className="card">
       <Link to={`/product/${product.slug}`} className="card-media">
@@ -12,6 +13,23 @@ export default function ProductCard({ product }) {
         {product.badge ? <span className={`badge badge-${product.badge === 'New' ? 'new' : 'hot'}`}>{product.badge}</span> : null}
         {off > 0 ? <span className="badge badge-off">-{off}%</span> : null}
       </Link>
+      <button
+        type="button"
+        className={`heart ${saved ? 'on' : ''}`}
+        aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+        aria-pressed={saved}
+        onClick={() => toggleWishlist(product)}
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+          <path
+            d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3c0 4.8-7.5 9.4-7.5 9.4z"
+            fill={saved ? 'currentColor' : 'none'}
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
       <div className="card-body">
         <div className="card-top">
           <span className="brand">{product.brand}</span>
