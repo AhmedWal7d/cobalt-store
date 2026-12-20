@@ -449,6 +449,7 @@ app.delete('/api/admin/users/:id', requireAdmin, (req, res) => {
 
 const dist = path.join(ROOT, 'client', 'dist');
 if (fs.existsSync(dist)) {
+  app.use('/img', express.static(path.join(dist, 'img'), { maxAge: 0, etag: true }));
   app.use(express.static(dist, { maxAge: '1h', index: false }));
   app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')));
 } else {
