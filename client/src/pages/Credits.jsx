@@ -22,7 +22,7 @@ export default function Credits() {
         {credits.map((c) => (
           <div className="credit-row" key={c.slug}>
             <div className="credit-thumb">
-              <img src={`/img/products/${c.file}?v=4`} alt={ar ? c.nameAr : c.nameEn} loading="lazy" />
+              <img src={`/img/products/${c.file}?v=5`} alt={ar ? c.nameAr : c.nameEn} loading="lazy" />
             </div>
             <div className="credit-body">
               <strong>{ar ? c.nameAr : c.nameEn}</strong>

@@ -411,16 +411,6 @@ export default [
   "licenseUrl": ""
  },
  {
-  "slug": "nord-view-27",
-  "file": "nord-view-27.jpg",
-  "nameEn": "Nord View 27",
-  "nameAr": "نورد فيو ٢٧",
-  "creator": "Lucasbosch",
-  "source": "https://commons.wikimedia.org/wiki/File:EIZO_Foris_FG2421_VGA_computer_monitor_displaying_test_pattern.png",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
- },
- {
   "slug": "nord-view-32-4k",
   "file": "nord-view-32-4k.jpg",
   "nameEn": "Nord View 32 4K",
@@ -445,18 +435,18 @@ export default [
   "file": "orbis-ring-air.jpg",
   "nameEn": "Orbis Ring Air",
   "nameAr": "أوربيس رينج إير",
-  "creator": "CEphoto, Uwe Aranas",
-  "source": "https://commons.wikimedia.org/wiki/File:Lens-ring-gaskets-01.jpg",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "creator": "Maurizio Pesce from Milan, Italia",
+  "source": "https://commons.wikimedia.org/wiki/File:MOTA_Smart_Ring_(16241008234).jpg",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
  },
  {
   "slug": "orbis-ring-charger",
   "file": "orbis-ring-charger.jpg",
   "nameEn": "Orbis Ring Charger",
   "nameAr": "شاحن أوربيس رينج",
-  "creator": "Cheeseburgahhh",
-  "source": "https://commons.wikimedia.org/wiki/File:Fifth-generation_AirPods_in_their_charging_case.jpg",
+  "creator": "Donald Trungikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 19:25, 10 October 2020 (UTC)",
+  "source": "https://commons.wikimedia.org/wiki/File:Gigaset_Wireless_Fast_Charger,_Winschoten_(2020)_02.jpg",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  },
@@ -465,8 +455,8 @@ export default [
   "file": "orbis-ring-one.jpg",
   "nameEn": "Orbis Ring One",
   "nameAr": "أوربيس رينج ون",
-  "creator": "Shidosuru",
-  "source": "https://commons.wikimedia.org/wiki/File:VEGAONE_Rings.jpg",
+  "creator": "Tirings",
+  "source": "https://commons.wikimedia.org/wiki/File:Titanium-Wedding-Band-n11-01.jpg",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  },
@@ -565,20 +555,20 @@ export default [
   "file": "rift-nova-headset.jpg",
   "nameEn": "Rift Nova Headset",
   "nameAr": "هيدست ريفت نوفا",
-  "creator": "SankalpSasnur",
-  "source": "https://commons.wikimedia.org/wiki/File:RGB_gaming_headset_on_desk_with_ambient_lighting.jpg",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  "creator": "Akb48akb",
+  "source": "https://commons.wikimedia.org/wiki/File:Headphones_3.jpg",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  {
   "slug": "rift-nova-wireless",
   "file": "rift-nova-wireless.jpg",
   "nameEn": "Rift Nova Wireless",
   "nameAr": "ريفت نوفا لاسلكي",
-  "creator": "Wikideas1",
-  "source": "https://commons.wikimedia.org/wiki/File:Headset_computer_with_phone_as_mouse.webp",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  "creator": "www.digitalpush.net",
+  "source": "https://commons.wikimedia.org/wiki/File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.2.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
  },
  {
   "slug": "rift-pad-lite",
@@ -675,10 +665,10 @@ export default [
   "file": "sena-tripod-selfie.jpg",
   "nameEn": "Sena Tripod Stick",
   "nameAr": "ترايبود سينا",
-  "creator": "河中桥",
-  "source": "https://commons.wikimedia.org/wiki/File:Completely_expanded_Selfie_Stick.jpg",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "creator": "R4vi from London, UK",
+  "source": "https://commons.wikimedia.org/wiki/File:Selfie_Stick_(16040202797).jpg",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  {
   "slug": "sena-usb-c-dock",
@@ -819,16 +809,6 @@ export default [
   "source": "https://commons.wikimedia.org/wiki/File:Junghans_Mega.jpg",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
- },
- {
-  "slug": "vanti-sleep-band",
-  "file": "vanti-sleep-band.jpg",
-  "nameEn": "Vanti Sleep Band",
-  "nameAr": "فانتي سليب باند",
-  "creator": "Circle of Anthony van Dyck",
-  "source": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_(Circle_of)-_Diana_y_una_ninfa_sorprendidas_por_un_s%C3%A1tiro,_1622-1627.jpg",
-  "license": "Public domain",
-  "licenseUrl": ""
  },
  {
   "slug": "vanti-watch-steel",
