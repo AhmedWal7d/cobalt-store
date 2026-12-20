@@ -1,4 +1,4 @@
-import credits from '../data/credits.js';
+import credits from '../lib/credits.js';
 import { useLang } from '../i18n.jsx';
 
 export default function Credits() {
