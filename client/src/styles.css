@@ -93,6 +93,7 @@ main { flex: 1; }
 .cart-btn { display: flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid var(--line); padding: 8px 13px; border-radius: 11px; font-size: 14px; font-weight: 600; }
 .cart-btn:hover { border-color: #2c3d5c; }
 .cart-count { background: var(--brand); color: #fff; border-radius: 20px; min-width: 20px; text-align: center; font-size: 12px; padding: 1px 6px; }
+.avatar { display: none; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(140deg, var(--brand), #2447c9); color: #fff; font-weight: 800; font-size: 14px; place-items: center; }
 .burger { display: none; background: none; border: 1px solid var(--line); border-radius: 9px; color: var(--text); padding: 7px 10px; cursor: pointer; }
 
 /* ---------- buttons ---------- */
@@ -315,6 +316,19 @@ label input, label textarea, label select { color: var(--text); }
 }
 @media (max-width: 620px) {
   .page { width: calc(100% - 28px); padding: 22px 0 50px; }
+  .header-inner { gap: 9px; padding: 10px 0; }
+  .header-actions { gap: 8px; }
+  .account { display: none; }
+  .avatar { display: grid; }
+  .wish-btn, .cart-btn { padding: 7px 9px; font-size: 13px; }
+  .cart-btn .cart-count { min-width: 18px; padding: 0 5px; }
+  .logo { font-size: 17px; }
+  .logo-mark { width: 26px; height: 26px; border-radius: 8px; font-size: 13px; }
+  .hero { padding: 10px 0 30px; gap: 18px; }
+  .hero-art .art { max-height: 240px; }
+  .hero-card { padding: 10px; border-radius: 18px; }
+  .hero-card-body { padding: 10px 4px 4px; }
+  .hero-card-body .price { font-size: 17px; }
   .cart-line { grid-template-columns: 48px 1fr auto; row-gap: 8px; }
   .cart-line-total { grid-column: 2 / 3; text-align: left; }
   .field-row, .field-row.three { grid-template-columns: 1fr; }

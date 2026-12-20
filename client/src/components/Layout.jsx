@@ -50,6 +50,11 @@ export default function Layout({ children }) {
 
           <div className="header-actions">
             {user ? (
+              <Link to={user.role === 'admin' ? '/admin' : '/account'} className="avatar" aria-label="Your account">
+                {user.name.trim().charAt(0).toUpperCase()}
+              </Link>
+            ) : null}
+            {user ? (
               <div className="account">
                 <Link to={user.role === 'admin' ? '/admin' : '/account'} className="who">
                   {user.role === 'admin' ? 'Admin' : user.name.split(' ')[0]}

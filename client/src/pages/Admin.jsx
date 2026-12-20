@@ -306,7 +306,7 @@ export default function Admin() {
 
       {tab === 'users' ? (
         <>
-          <p className="muted">{users.length} accounts. Orders are matched by account or by the email used at checkout.</p>
+          <p className="muted">{users.length} account{users.length === 1 ? '' : 's'}. Orders are matched by account or by the email used at checkout.</p>
           <table className="table wide">
             <thead>
               <tr><th>Name</th><th>Email</th><th>Role</th><th className="num">Orders</th><th className="num">Spent</th><th>Joined</th><th /></tr>
