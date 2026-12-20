@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useLang } from '../i18n.jsx';
 import { useShop } from '../store.jsx';
 
 export default function Register() {
+  const { t } = useLang();
   const { register } = useShop();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', password: '' });
@@ -11,8 +13,7 @@ export default function Register() {
 
   const submit = async (e) => {
     e.preventDefault();
-    setBusy(true);
-    setError('');
+    setBusy(true); setError('');
     try {
       await register(form.name, form.email, form.password);
       navigate('/account', { replace: true });
@@ -28,16 +29,16 @@ export default function Register() {
   return (
     <div className="page narrow">
       <div className="auth-card">
-        <h1>Create an account</h1>
-        <p className="muted">It takes one step and keeps your orders in one place.</p>
+        <h1>{t('auth.create')}</h1>
+        <p className="muted">{t('auth.createSub')}</p>
         <form onSubmit={submit}>
-          <label>Name<input value={form.name} onChange={set('name')} required autoComplete="name" /></label>
-          <label>Email<input type="email" value={form.email} onChange={set('email')} required autoComplete="email" /></label>
-          <label>Password<input type="password" value={form.password} onChange={set('password')} required minLength={6} autoComplete="new-password" /></label>
+          <label>{t('auth.name')}<input value={form.name} onChange={set('name')} required autoComplete="name" /></label>
+          <label>{t('auth.email')}<input type="email" value={form.email} onChange={set('email')} required autoComplete="email" /></label>
+          <label>{t('auth.password')}<input type="password" value={form.password} onChange={set('password')} required minLength={6} autoComplete="new-password" /></label>
           {error ? <div className="notice error">{error}</div> : null}
-          <button className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Creating…' : 'Create account'}</button>
+          <button className="btn btn-primary btn-block" disabled={busy}>{busy ? t('auth.creating') : t('auth.create')}</button>
         </form>
-        <p className="muted small">Already have one? <Link className="link" to="/login">Sign in</Link></p>
+        <p className="muted small">{t('auth.haveAccount')} <Link className="link" to="/login">{t('auth.signIn')}</Link></p>
       </div>
     </div>
   );

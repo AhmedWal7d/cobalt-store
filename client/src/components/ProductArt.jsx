@@ -41,7 +41,7 @@ const ICONS = {
   )
 };
 
-const ICON_FOR_CATEGORY = {
+const BY_CATEGORY = {
   audio: 'headphones',
   wearables: 'watch',
   computing: 'laptop',
@@ -50,43 +50,28 @@ const ICON_FOR_CATEGORY = {
   'smart-home': 'home'
 };
 
-export default function ProductArt({ hue = 210, category, icon, label = '', className = '', compact = false }) {
-  const glyph = ICONS[icon || ICON_FOR_CATEGORY[category] || 'headphones'];
-  const gid = `g${hue}${category || icon || ''}`;
+export default function ProductArt({ hue = 200, category, icon, label = '', className = '', compact = false }) {
+  const glyph = ICONS[icon || BY_CATEGORY[category] || 'headphones'];
+  const gid = `a${hue}${category || icon || ''}`;
   return (
-    <svg
-      className={`art ${className}`}
-      viewBox="0 0 200 200"
-      role="img"
-      aria-label={label || 'Product illustration'}
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg className={`art ${className}`} viewBox="0 0 200 200" role="img" aria-label={label || 'Product image'} xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={`hsl(${hue} 72% 58%)`} />
-          <stop offset="55%" stopColor={`hsl(${hue + 24} 66% 44%)`} />
-          <stop offset="100%" stopColor={`hsl(${hue + 46} 60% 26%)`} />
+          <stop offset="0%" stopColor={`hsl(${hue} 40% 95%)`} />
+          <stop offset="100%" stopColor={`hsl(${hue + 18} 34% 87%)`} />
         </linearGradient>
-        <radialGradient id={`${gid}-glow`} cx="50%" cy="34%" r="62%">
-          <stop offset="0%" stopColor="rgba(255,255,255,0.42)" />
-          <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-        </radialGradient>
       </defs>
-      <rect width="200" height="200" rx={compact ? 18 : 26} fill={`url(#${gid})`} />
-      <rect width="200" height="200" rx={compact ? 18 : 26} fill={`url(#${gid}-glow)`} />
-      {!compact && (
-        <g stroke="rgba(255,255,255,0.16)" strokeWidth="0.7">
-          <path d="M0 140h200M0 60h200M60 0v200M140 0v200" />
-          <circle cx="140" cy="60" r="34" fill="none" />
-        </g>
-      )}
+      <rect width="200" height="200" rx={compact ? 16 : 22} fill={`url(#${gid})`} />
+      <circle cx="100" cy="96" r="66" fill="none" stroke="rgba(18,51,60,0.07)" strokeWidth="1" />
+      <circle cx="100" cy="96" r="50" fill="rgba(255,255,255,0.45)" />
       <g
-        transform={compact ? 'translate(40 40) scale(5)' : 'translate(52 52) scale(4)'}
+        transform={compact ? 'translate(44 44) scale(4.7)' : 'translate(54 52) scale(3.9)'}
         fill="none"
-        stroke="rgba(255,255,255,0.94)"
-        strokeWidth="1.35"
+        stroke={`hsl(${hue} 34% 28%)`}
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        opacity="0.9"
       >
         {glyph}
       </g>

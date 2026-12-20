@@ -206,5 +206,4 @@ export function useShop() {
   return ctx;
 }
 
-export const money = (n) =>
-  `EGP ${Number(n || 0).toLocaleString('en-EG', { maximumFractionDigits: 0 })}`;
+export { money } from './i18n.jsx';

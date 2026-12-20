@@ -1,19 +1,13 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
-import { money, useShop } from '../store.jsx';
+import { money, useLang } from '../i18n.jsx';
+import { useShop } from '../store.jsx';
 
 export default function Checkout() {
+  const { t, lang } = useLang();
   const { cart, subtotal, shipping, total, user, clearCart, notify } = useShop();
-  const navigate = useNavigate();
-  const [form, setForm] = useState({
-    name: user?.name || '',
-    email: user?.email || '',
-    phone: '',
-    address: '',
-    city: '',
-    notes: ''
-  });
+  const [form, setForm] = useState({ name: user?.name || '', email: user?.email || '', phone: '', address: '', city: '', notes: '' });
   const [payment, setPayment] = useState('card');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -24,18 +18,18 @@ export default function Checkout() {
       <div className="page">
         <div className="success">
           <div className="success-mark">✓</div>
-          <h1>Order placed</h1>
-          <p className="muted">Your order number is <strong>{placed.id}</strong>. A confirmation was sent to {placed.customer.email}.</p>
+          <h1>{t('co.done')}</h1>
+          <p className="muted">{t('co.number')}: <strong>{placed.id}</strong> · {t('co.sentTo')} {placed.customer.email}</p>
           <div className="summary inline">
             {placed.items.map((l) => (
-              <div key={l.productId} className="summary-row"><span>{l.name} × {l.qty}</span><span>{money(l.price * l.qty)}</span></div>
+              <div key={l.productId} className="summary-row"><span>{lang === 'ar' ? l.name : l.nameEn || l.name} × {l.qty}</span><span>{money(l.price * l.qty, lang)}</span></div>
             ))}
-            <div className="summary-row"><span>Shipping</span><span>{placed.shipping === 0 ? 'Free' : money(placed.shipping)}</span></div>
-            <div className="summary-row total"><span>Paid</span><span>{money(placed.total)}</span></div>
+            <div className="summary-row"><span>{t('cart.shipping')}</span><span>{placed.shipping === 0 ? t('cart.free') : money(placed.shipping, lang)}</span></div>
+            <div className="summary-row total"><span>{t('cart.total')}</span><span>{money(placed.total, lang)}</span></div>
           </div>
           <div className="hero-actions">
-            <Link to="/account" className="btn btn-primary">See my orders</Link>
-            <Link to="/shop" className="btn btn-ghost">Keep shopping</Link>
+            <Link to="/account" className="btn btn-primary">{t('co.seeOrders')}</Link>
+            <Link to="/shop" className="btn btn-ghost">{t('co.keep')}</Link>
           </div>
         </div>
       </div>
@@ -43,22 +37,17 @@ export default function Checkout() {
   }
 
   if (cart.length === 0) {
-    return <div className="page"><div className="empty"><h2>Nothing to check out</h2><Link className="btn btn-primary" to="/shop">Browse products</Link></div></div>;
+    return <div className="page"><div className="empty"><h2>{t('cart.empty')}</h2><Link className="btn btn-primary" to="/shop">{t('cart.browse')}</Link></div></div>;
   }
 
   const submit = async (e) => {
     e.preventDefault();
-    setBusy(true);
-    setError('');
+    setBusy(true); setError('');
     try {
-      const data = await api.createOrder({
-        items: cart.map((l) => ({ productId: l.productId, qty: l.qty })),
-        customer: form,
-        paymentMethod: payment
-      });
+      const data = await api.createOrder({ items: cart.map((l) => ({ productId: l.productId, qty: l.qty })), customer: form, paymentMethod: payment });
       clearCart();
       setPlaced(data.order);
-      notify('Order placed');
+      notify(t('co.done'));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -70,51 +59,45 @@ export default function Checkout() {
 
   return (
     <div className="page">
-      <div className="crumbs"><Link to="/cart">Cart</Link> / <span>Checkout</span></div>
+      <div className="crumbs"><Link to="/cart">{t('cart.title')}</Link> / <span>{t('co.title')}</span></div>
       <div className="cart-layout">
         <form className="checkout-form" onSubmit={submit}>
-          <h2>Delivery details</h2>
+          <h2>{t('co.delivery')}</h2>
           <div className="field-row">
-            <label>Full name<input value={form.name} onChange={set('name')} required /></label>
-            <label>Email<input type="email" value={form.email} onChange={set('email')} required /></label>
+            <label>{t('co.name')}<input value={form.name} onChange={set('name')} required /></label>
+            <label>{t('co.email')}<input type="email" value={form.email} onChange={set('email')} required /></label>
           </div>
           <div className="field-row">
-            <label>Phone<input value={form.phone} onChange={set('phone')} placeholder="01x xxxx xxxx" required /></label>
-            <label>City<input value={form.city} onChange={set('city')} required /></label>
+            <label>{t('co.phone')}<input value={form.phone} onChange={set('phone')} required /></label>
+            <label>{t('co.city')}<input value={form.city} onChange={set('city')} required /></label>
           </div>
-          <label>Address<input value={form.address} onChange={set('address')} required /></label>
-          <label>Notes for the courier<textarea value={form.notes} onChange={set('notes')} rows={3} /></label>
+          <label>{t('co.address')}<input value={form.address} onChange={set('address')} required /></label>
+          <label>{t('co.notes')}<textarea value={form.notes} onChange={set('notes')} rows={3} /></label>
 
-          <h2>Payment</h2>
+          <h2>{t('co.payment')}</h2>
           <div className="pay-options">
             <label className={`pay ${payment === 'card' ? 'on' : ''}`}>
               <input type="radio" name="pay" checked={payment === 'card'} onChange={() => setPayment('card')} />
-              <div>
-                <strong>Card</strong>
-                <span className="muted small">Demo checkout: no card is charged and no card details are collected.</span>
-              </div>
+              <div><strong>{t('co.card')}</strong><span className="muted small">{t('co.cardNote')}</span></div>
             </label>
             <label className={`pay ${payment === 'cod' ? 'on' : ''}`}>
               <input type="radio" name="pay" checked={payment === 'cod'} onChange={() => setPayment('cod')} />
-              <div>
-                <strong>Cash on delivery</strong>
-                <span className="muted small">Pay the courier when the parcel arrives.</span>
-              </div>
+              <div><strong>{t('co.cod')}</strong><span className="muted small">{t('co.codNote')}</span></div>
             </label>
           </div>
 
           {error ? <div className="notice error">{error}</div> : null}
-          <button className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Placing order…' : `Place order · ${money(total)}`}</button>
+          <button className="btn btn-primary btn-block" disabled={busy}>{busy ? t('co.placing') : `${t('co.place')} · ${money(total, lang)}`}</button>
         </form>
 
         <aside className="summary">
-          <h3>{cart.length} item{cart.length === 1 ? '' : 's'}</h3>
+          <h3>{cart.length} {t('co.items')}</h3>
           {cart.map((l) => (
-            <div key={l.productId} className="summary-row"><span>{l.name} × {l.qty}</span><span>{money(l.price * l.qty)}</span></div>
+            <div key={l.productId} className="summary-row"><span>{l.name} × {l.qty}</span><span>{money(l.price * l.qty, lang)}</span></div>
           ))}
-          <div className="summary-row"><span>Subtotal</span><span>{money(subtotal)}</span></div>
-          <div className="summary-row"><span>Shipping</span><span>{shipping === 0 ? 'Free' : money(shipping)}</span></div>
-          <div className="summary-row total"><span>Total</span><span>{money(total)}</span></div>
+          <div className="summary-row"><span>{t('cart.subtotal')}</span><span>{money(subtotal, lang)}</span></div>
+          <div className="summary-row"><span>{t('cart.shipping')}</span><span>{shipping === 0 ? t('cart.free') : money(shipping, lang)}</span></div>
+          <div className="summary-row total"><span>{t('cart.total')}</span><span>{money(total, lang)}</span></div>
         </aside>
       </div>
     </div>

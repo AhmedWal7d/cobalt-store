@@ -208,7 +208,7 @@ export default function Admin() {
                 <tbody>
                   {lowStock.map((p) => (
                     <tr key={p.id}>
-                      <td>{p.name}</td>
+                      <td>{p.nameEn || p.name}</td>
                       <td className="num">{p.stock}</td>
                       <td><button className="link-btn" onClick={() => { setTab('products'); setEditor({ id: p.id, form: toForm(p) }); }}>Edit</button></td>
                     </tr>
@@ -233,7 +233,7 @@ export default function Admin() {
             <tbody>
               {products.map((p) => (
                 <tr key={p.id}>
-                  <td><strong>{p.name}</strong><div className="muted small">{p.brand}</div></td>
+                  <td><strong>{p.nameEn || p.name}</strong><div className="muted small">{p.nameAr || p.brand}</div></td>
                   <td>{p.category}</td>
                   <td className="num">{money(p.price)}</td>
                   <td className={`num ${p.stock <= 15 ? 'low' : ''}`}>{p.stock}</td>
@@ -289,7 +289,7 @@ export default function Admin() {
             <tbody>
               {categories.map((c) => (
                 <tr key={c.slug}>
-                  <td><strong>{c.name}</strong></td>
+                  <td><strong>{c.name}</strong><div className="muted small">{c.nameAr || ''}</div></td>
                   <td className="muted">{c.slug}</td>
                   <td className="num">{c.count}</td>
                   <td className="muted small">{c.blurb || '—'}</td>

@@ -11,6 +11,7 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Account from './pages/Account.jsx';
 import Admin from './pages/Admin.jsx';
+import { useLang } from './i18n.jsx';
 
 function Protected({ children, admin = false }) {
   const { user, ready } = useShop();
@@ -19,6 +20,18 @@ function Protected({ children, admin = false }) {
   if (!user) return <Navigate to={`/login?next=${encodeURIComponent(location.pathname)}`} replace />;
   if (admin && user.role !== 'admin') return <Navigate to="/account" replace />;
   return children;
+}
+
+function NotFound() {
+  const { t } = useLang();
+  return (
+    <div className="page">
+      <div className="empty">
+        <h1>{t('misc.notFound')}</h1>
+        <a className="btn btn-primary" href="/">{t('misc.home')}</a>
+      </div>
+    </div>
+  );
 }
 
 export default function App() {
@@ -35,7 +48,7 @@ export default function App() {
         <Route path="/checkout" element={<Protected><Checkout /></Protected>} />
         <Route path="/account" element={<Protected><Account /></Protected>} />
         <Route path="/admin" element={<Protected admin><Admin /></Protected>} />
-        <Route path="*" element={<div className="page"><div className="empty"><h1>Page not found</h1><a className="btn btn-primary" href="/">Back home</a></div></div>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
   );

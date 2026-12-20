@@ -82,7 +82,7 @@ app.get('/api/products', (req, res) => {
     const needle = String(q).toLowerCase().trim();
     const terms = needle.split(/\s+/).filter(Boolean);
     list = list.filter((p) => {
-      const hay = `${p.name} ${p.brand} ${p.tagline} ${p.category} ${p.description}`.toLowerCase();
+      const hay = `${p.name} ${p.nameEn || ''} ${p.brand} ${p.tagline} ${p.taglineEn || ''} ${p.category} ${p.description} ${p.descriptionEn || ''}`.toLowerCase();
       return terms.every((t) => hay.includes(t));
     });
   }
@@ -193,7 +193,7 @@ app.post('/api/orders', requireAuth, (req, res) => {
     if (!product) return res.status(400).json({ error: 'A product in your cart no longer exists.' });
     const qty = Math.max(1, Math.min(Number(item.qty) || 1, 10));
     if (product.stock < qty) return res.status(409).json({ error: `Only ${product.stock} left of ${product.name}.` });
-    lines.push({ productId: product.id, slug: product.slug, name: product.name, price: product.price, qty });
+    lines.push({ productId: product.id, slug: product.slug, name: product.name, nameEn: product.nameEn || product.name, price: product.price, qty });
   }
 
   const subtotal = lines.reduce((sum, l) => sum + l.price * l.qty, 0);
@@ -291,7 +291,9 @@ app.post('/api/admin/products', requireAdmin, (req, res) => {
   const product = {
     id,
     slug: slugify(name) || `product-${id}`,
-    name,
+    name: String(b.nameAr || name).trim(),
+    nameEn: name,
+    nameAr: String(b.nameAr || name).trim(),
     brand: String(b.brand || 'Cobalt').trim(),
     category,
     price: Math.max(0, Number(b.price) || 0),
@@ -300,8 +302,11 @@ app.post('/api/admin/products', requireAdmin, (req, res) => {
     reviews: 0,
     stock: Math.max(0, Number(b.stock) || 0),
     badge: String(b.badge || '').trim(),
-    tagline: String(b.tagline || '').trim(),
-    description: String(b.description || '').trim(),
+    tagline: String(b.taglineAr || b.tagline || '').trim(),
+    taglineEn: String(b.tagline || '').trim(),
+    taglineAr: String(b.taglineAr || b.tagline || '').trim(),
+    description: String(b.descriptionAr || b.description || '').trim(),
+    descriptionEn: String(b.description || '').trim(),
     specs: Array.isArray(b.specs) ? b.specs.filter((x) => x && x.k && x.v) : [],
     hue: Number(b.hue) || 210,
     createdAt: new Date().toISOString()
@@ -317,7 +322,9 @@ app.put('/api/admin/products/:id', requireAdmin, (req, res) => {
   const product = s.products.find((p) => p.id === Number(req.params.id));
   if (!product) return res.status(404).json({ error: 'Product not found.' });
   const b = req.body || {};
-  const fields = ['name', 'brand', 'tagline', 'description', 'badge'];
+  const fields = ['brand', 'badge', 'tagline', 'taglineEn', 'taglineAr', 'description', 'descriptionEn', 'descriptionAr'];
+  if (b.name !== undefined) { product.nameEn = String(b.name).trim(); product.name = product.nameEn; }
+  if (b.nameAr !== undefined) { product.nameAr = String(b.nameAr).trim(); product.name = product.nameAr; }
   for (const f of fields) if (b[f] !== undefined) product[f] = String(b[f]).trim();
   if (b.category && s.categories.some((c) => c.slug === b.category)) product.category = b.category;
   if (b.price !== undefined) product.price = Math.max(0, Number(b.price) || 0);

@@ -1,19 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
 import ProductCard from '../components/ProductCard.jsx';
-import { money } from '../store.jsx';
+import { catName, useLang } from '../i18n.jsx';
 
 const SORTS = [
-  ['featured', 'Most relevant'],
-  ['newest', 'Newest'],
-  ['price-asc', 'Price: low to high'],
-  ['price-desc', 'Price: high to low'],
-  ['rating', 'Best rated'],
-  ['reviews', 'Most reviewed']
+  ['featured', 'shop.relevant'], ['newest', 'shop.newest'], ['price-asc', 'shop.priceAsc'],
+  ['price-desc', 'shop.priceDesc'], ['rating', 'shop.rating'], ['reviews', 'shop.reviews']
 ];
 
 export default function Shop() {
+  const { t, lang } = useLang();
   const [params, setParams] = useSearchParams();
   const [categories, setCategories] = useState([]);
   const [data, setData] = useState({ items: [], total: 0, pages: 1 });
@@ -25,26 +22,22 @@ export default function Shop() {
 
   const category = params.get('category') || 'all';
   const sort = params.get('sort') || 'featured';
+  const badge = params.get('badge') || '';
   const page = Number(params.get('page') || 1);
   const q = params.get('q') || '';
 
-  useEffect(() => {
-    api.categories().then(setCategories).catch(() => {});
-  }, []);
+  useEffect(() => { api.categories().then(setCategories).catch(() => {}); }, [lang]);
 
   useEffect(() => {
     let alive = true;
     setLoading(true);
     setError('');
-    api
-      .products({ q, category, sort, page, min: params.get('min') || '', max: params.get('max') || '', limit: 12 })
+    api.products({ q, category, sort, badge, page, min: params.get('min') || '', max: params.get('max') || '', limit: 12 })
       .then((res) => alive && setData(res))
       .catch((err) => alive && setError(err.message))
       .finally(() => alive && setLoading(false));
-    return () => {
-      alive = false;
-    };
-  }, [q, category, sort, page, params]);
+    return () => { alive = false; };
+  }, [q, category, sort, badge, page, params]);
 
   const setParam = (key, value) => {
     const next = new URLSearchParams(params);
@@ -65,31 +58,27 @@ export default function Shop() {
   };
 
   const clearAll = () => {
-    setSearch('');
-    setMinPrice('');
-    setMaxPrice('');
+    setSearch(''); setMinPrice(''); setMaxPrice('');
     setParams(new URLSearchParams(), { replace: true });
   };
 
-  const activeCount = useMemo(
-    () => ['q', 'category', 'min', 'max', 'sort'].filter((k) => params.get(k) && params.get(k) !== 'all' && k !== 'sort').length,
-    [params]
-  );
+  const activeCategory = categories.find((c) => c.slug === category);
+  const title = badge === 'deal' ? t('nav.deals') : category === 'all' ? t('shop.all') : activeCategory ? catName(activeCategory, lang) : t('shop.title');
 
   return (
-    <div className="page shop">
+    <div className="page">
       <div className="shop-head">
         <div>
-          <span className="eyebrow">Catalogue</span>
-          <h1>{category === 'all' ? 'Everything in stock' : categories.find((c) => c.slug === category)?.name || 'Products'}</h1>
+          <span className="eyebrow">{t('shop.title')}</span>
+          <h1>{title}</h1>
           <p className="muted">
-            {loading ? 'Loading…' : `${data.total} product${data.total === 1 ? '' : 's'}${q ? ` matching “${q}”` : ''}`}
+            {loading ? t('misc.loading') : `${data.total} ${t('shop.count')}${q ? ` · ${t('shop.matching')} “${q}”` : ''}`}
           </p>
         </div>
         <label className="sort">
-          Sort
+          {t('shop.sort')}
           <select value={sort} onChange={(e) => setParam('sort', e.target.value)}>
-            {SORTS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            {SORTS.map(([value, key]) => <option key={value} value={value}>{t(key)}</option>)}
           </select>
         </label>
       </div>
@@ -97,60 +86,46 @@ export default function Shop() {
       <div className="shop-body">
         <aside className="filters">
           <form onSubmit={applyFilters} className="filter-block">
-            <h4>Search</h4>
-            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, brand, keyword" />
-            <h4>Price (EGP)</h4>
+            <h4>{t('shop.search')}</h4>
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('search.ph')} />
+            <h4>{t('shop.price')}</h4>
             <div className="range">
-              <input value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder="Min" inputMode="numeric" />
-              <span>–</span>
-              <input value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="Max" inputMode="numeric" />
+              <input value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder={t('shop.min')} inputMode="numeric" />
+              <input value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder={t('shop.max')} inputMode="numeric" />
             </div>
-            <button className="btn btn-primary btn-block" type="submit">Apply</button>
-            {activeCount > 0 ? (
-              <button type="button" className="link-btn block" onClick={clearAll}>Clear filters</button>
-            ) : null}
+            <button className="btn btn-primary btn-sm" type="submit">{t('shop.apply')}</button>
+            <button type="button" className="link-btn block" onClick={clearAll}>{t('shop.clear')}</button>
           </form>
 
           <div className="filter-block">
-            <h4>Categories</h4>
-            <button className={`chip ${category === 'all' ? 'on' : ''}`} onClick={() => setParam('category', 'all')}>
-              All products
-            </button>
+            <h4>{t('shop.cats')}</h4>
+            <button className={`chip ${category === 'all' ? 'on' : ''}`} onClick={() => setParam('category', 'all')}>{t('shop.all')}</button>
             {categories.map((c) => (
               <button key={c.slug} className={`chip ${category === c.slug ? 'on' : ''}`} onClick={() => setParam('category', c.slug)}>
-                {c.name} <span>{c.count}</span>
+                {catName(c, lang)} <span>{c.count}</span>
               </button>
             ))}
           </div>
-
-          <div className="filter-block muted small">
-            <h4>Delivery</h4>
-            <p>Orders over {money(1500)} ship free. Below that, flat {money(60)}.</p>
-          </div>
         </aside>
 
-        <div className="shop-results">
+        <div>
           {error ? <div className="notice error">{error}</div> : null}
           {loading ? (
-            <div className="grid">
-              {Array.from({ length: 6 }).map((_, i) => <div key={i} className="card skeleton tall" />)}
-            </div>
+            <div className="grid">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="card skeleton" />)}</div>
           ) : data.items.length === 0 ? (
             <div className="empty">
-              <h3>Nothing matches those filters</h3>
-              <p className="muted">Try a wider price range, another category, or clear the search.</p>
-              <button className="btn btn-ghost" onClick={clearAll}>Clear filters</button>
+              <h3>{t('shop.empty')}</h3>
+              <p className="muted">{t('shop.emptyHint')}</p>
+              <button className="btn btn-ghost" onClick={clearAll}>{t('shop.clear')}</button>
             </div>
           ) : (
             <>
-              <div className="grid">
-                {data.items.map((p) => <ProductCard key={p.id} product={p} />)}
-              </div>
+              <div className="grid">{data.items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
               {data.pages > 1 ? (
                 <div className="pager">
-                  <button className="btn btn-ghost btn-sm" disabled={page <= 1} onClick={() => setParam('page', page - 1)}>← Previous</button>
-                  <span className="muted">Page {page} of {data.pages}</span>
-                  <button className="btn btn-ghost btn-sm" disabled={page >= data.pages} onClick={() => setParam('page', page + 1)}>Next →</button>
+                  <button className="btn btn-ghost btn-sm" disabled={page <= 1} onClick={() => setParam('page', page - 1)}>{t('shop.prev')}</button>
+                  <span className="muted">{t('shop.page')} {page} / {data.pages}</span>
+                  <button className="btn btn-ghost btn-sm" disabled={page >= data.pages} onClick={() => setParam('page', page + 1)}>{t('shop.next')}</button>
                 </div>
               ) : null}
             </>
