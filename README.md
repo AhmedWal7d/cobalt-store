@@ -10,6 +10,7 @@ Live: _deployed URL goes here_
 - Home page with a featured hero, category grid, curated rows and a new-arrivals row
 - Catalogue with search, category filter, price range, sorting and pagination
 - Product pages with specs, stock, quantity picker and related products
+- Wishlist: save from any card or product page, header count, move-to-cart, kept per device
 - Cart with quantity controls and a live summary (free delivery over EGP 1,500)
 - Checkout with delivery details and card / cash-on-delivery selection
 - Register, login, and an account page listing your orders
@@ -18,13 +19,16 @@ Live: _deployed URL goes here_
 - Revenue, orders, units sold, customers and low-stock stats
 - Orders table with a status selector (pending → processing → shipped → delivered / cancelled)
 - Products table with create, edit and delete
+- Categories table with create, rename, blurb/icon edit and delete (blocked while products still use it)
+- Users table: role switch between customer and admin, order count, lifetime spend, delete
 
 **API**
 - `GET /api/health`, `/api/categories`, `/api/products` (q, category, min, max, sort, page, limit)
 - `GET /api/products/:slug`
 - `POST /api/auth/register`, `/api/auth/login`, `GET /api/auth/me`
 - `POST /api/orders`, `GET /api/orders/mine`
-- `GET /api/admin/stats|orders|products`, `PATCH /api/admin/orders/:id`, `POST|PUT|DELETE /api/admin/products`
+- `GET /api/admin/stats|orders|products|categories|users`, `PATCH /api/admin/orders/:id`, `POST|PUT|DELETE /api/admin/products`
+- `POST|PUT|DELETE /api/admin/categories`, `PATCH|DELETE /api/admin/users/:id`
 
 ## Run it locally
 

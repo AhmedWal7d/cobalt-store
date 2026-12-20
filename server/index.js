@@ -339,7 +339,107 @@ app.delete('/api/admin/products/:id', requireAdmin, (req, res) => {
   res.json({ deleted: true, id });
 });
 
+/* ---------------- admin: categories ---------------- */
+const categoryCounts = (s) =>
+  s.products.reduce((acc, p) => {
+    acc[p.category] = (acc[p.category] || 0) + 1;
+    return acc;
+  }, {});
+
+app.get('/api/admin/categories', requireAdmin, (_req, res) => {
+  const s = db();
+  const counts = categoryCounts(s);
+  res.json({ categories: s.categories.map((c) => ({ ...c, count: counts[c.slug] || 0 })) });
+});
+
+app.post('/api/admin/categories', requireAdmin, (req, res) => {
+  const s = db();
+  const name = String(req.body?.name || '').trim();
+  if (name.length < 2) return res.status(400).json({ error: 'Category name is required.' });
+  const slug = slugify(name);
+  if (!slug) return res.status(400).json({ error: 'Use letters or numbers in the name.' });
+  if (s.categories.some((c) => c.slug === slug)) return res.status(409).json({ error: 'That category already exists.' });
+  const category = {
+    slug,
+    name,
+    blurb: String(req.body?.blurb || '').trim(),
+    icon: String(req.body?.icon || 'headphones').trim()
+  };
+  s.categories.push(category);
+  persist();
+  res.status(201).json({ category: { ...category, count: 0 } });
+});
+
+app.put('/api/admin/categories/:slug', requireAdmin, (req, res) => {
+  const s = db();
+  const category = s.categories.find((c) => c.slug === req.params.slug);
+  if (!category) return res.status(404).json({ error: 'Category not found.' });
+  const name = String(req.body?.name || category.name).trim();
+  if (name.length < 2) return res.status(400).json({ error: 'Category name is required.' });
+  category.name = name;
+  if (req.body?.blurb !== undefined) category.blurb = String(req.body.blurb).trim();
+  if (req.body?.icon !== undefined) category.icon = String(req.body.icon).trim();
+  persist();
+  res.json({ category: { ...category, count: categoryCounts(s)[category.slug] || 0 } });
+});
+
+app.delete('/api/admin/categories/:slug', requireAdmin, (req, res) => {
+  const s = db();
+  const used = s.products.filter((p) => p.category === req.params.slug).length;
+  if (used > 0) {
+    return res.status(409).json({ error: `${used} product${used === 1 ? '' : 's'} still use this category. Move them first.` });
+  }
+  const before = s.categories.length;
+  s.categories = s.categories.filter((c) => c.slug !== req.params.slug);
+  if (s.categories.length === before) return res.status(404).json({ error: 'Category not found.' });
+  persist();
+  res.json({ deleted: true, slug: req.params.slug });
+});
+
+/* ---------------- admin: users ---------------- */
+app.get('/api/admin/users', requireAdmin, (_req, res) => {
+  const s = db();
+  const users = s.users.map((u) => {
+    const orders = s.orders.filter((o) => o.userId === u.id || o.customer.email === u.email);
+    return {
+      id: u.id,
+      name: u.name,
+      email: u.email,
+      role: u.role,
+      createdAt: u.createdAt,
+      orders: orders.length,
+      spent: orders.filter((o) => o.status !== 'cancelled').reduce((sum, o) => sum + o.total, 0)
+    };
+  });
+  res.json({ users });
+});
+
+app.patch('/api/admin/users/:id', requireAdmin, (req, res) => {
+  const s = db();
+  const user = s.users.find((u) => u.id === req.params.id);
+  if (!user) return res.status(404).json({ error: 'User not found.' });
+  const role = String(req.body?.role || '');
+  if (!['admin', 'customer'].includes(role)) return res.status(400).json({ error: 'Role must be admin or customer.' });
+  if (user.id === req.user.id && role !== 'admin') {
+    return res.status(400).json({ error: 'You cannot remove your own admin access.' });
+  }
+  user.role = role;
+  persist();
+  res.json({ user: { id: user.id, name: user.name, email: user.email, role: user.role } });
+});
+
+app.delete('/api/admin/users/:id', requireAdmin, (req, res) => {
+  const s = db();
+  if (req.params.id === req.user.id) return res.status(400).json({ error: 'You cannot delete your own account.' });
+  const before = s.users.length;
+  s.users = s.users.filter((u) => u.id !== req.params.id);
+  if (s.users.length === before) return res.status(404).json({ error: 'User not found.' });
+  persist();
+  res.json({ deleted: true, id: req.params.id });
+});
+
 /* ---------------- static storefront ---------------- */
+
 const dist = path.join(ROOT, 'client', 'dist');
 if (fs.existsSync(dist)) {
   app.use(express.static(dist, { maxAge: '1h', index: false }));

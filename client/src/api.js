@@ -53,5 +53,12 @@ export const api = {
   adminProducts: () => request('/admin/products', { auth: true }),
   adminCreateProduct: (body) => request('/admin/products', { method: 'POST', body, auth: true }),
   adminUpdateProduct: (id, body) => request(`/admin/products/${id}`, { method: 'PUT', body, auth: true }),
-  adminDeleteProduct: (id) => request(`/admin/products/${id}`, { method: 'DELETE', auth: true })
+  adminDeleteProduct: (id) => request(`/admin/products/${id}`, { method: 'DELETE', auth: true }),
+  adminCategories: () => request('/admin/categories', { auth: true }),
+  adminCreateCategory: (body) => request('/admin/categories', { method: 'POST', body, auth: true }),
+  adminUpdateCategory: (slug, body) => request(`/admin/categories/${slug}`, { method: 'PUT', body, auth: true }),
+  adminDeleteCategory: (slug) => request(`/admin/categories/${slug}`, { method: 'DELETE', auth: true }),
+  adminUsers: () => request('/admin/users', { auth: true }),
+  adminSetRole: (id, role) => request(`/admin/users/${id}`, { method: 'PATCH', body: { role }, auth: true }),
+  adminDeleteUser: (id) => request(`/admin/users/${id}`, { method: 'DELETE', auth: true })
 };

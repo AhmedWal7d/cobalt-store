@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useShop } from '../store.jsx';
 
 export default function Layout({ children }) {
-  const { cartCount, user, logout, toast } = useShop();
+  const { cartCount, wishlistCount, user, logout, toast } = useShop();
   const [term, setTerm] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
@@ -59,6 +59,12 @@ export default function Layout({ children }) {
             ) : (
               <Link to="/login" className="who">Sign in</Link>
             )}
+            <Link to="/wishlist" className="wish-btn" aria-label={`Wishlist, ${wishlistCount} items`}>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3c0 4.8-7.5 9.4-7.5 9.4z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+              </svg>
+              {wishlistCount > 0 ? <span className="wish-count">{wishlistCount}</span> : null}
+            </Link>
             <Link to="/cart" className="cart-btn" aria-label={`Cart, ${cartCount} items`}>
               Cart<span className="cart-count">{cartCount}</span>
             </Link>
@@ -88,6 +94,7 @@ export default function Layout({ children }) {
           <div>
             <h4>Account</h4>
             <Link to="/account">My orders</Link>
+            <Link to="/wishlist">Wishlist</Link>
             <Link to="/login">Sign in</Link>
             <Link to="/register">Create account</Link>
             <Link to="/admin">Admin desk</Link>

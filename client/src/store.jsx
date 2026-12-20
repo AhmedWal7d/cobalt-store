@@ -3,6 +3,7 @@ import { api, getToken, setToken } from './api.js';
 
 const ShopContext = createContext(null);
 const CART_KEY = 'cobalt.cart';
+const WISH_KEY = 'cobalt.wishlist';
 
 export function ShopProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -16,11 +17,24 @@ export function ShopProvider({ children }) {
       return [];
     }
   });
+  const [wishlist, setWishlist] = useState(() => {
+    try {
+      const raw = localStorage.getItem(WISH_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   }, [cart]);
+
+  useEffect(() => {
+    localStorage.setItem(WISH_KEY, JSON.stringify(wishlist));
+  }, [wishlist]);
 
   useEffect(() => {
     let alive = true;
@@ -109,6 +123,48 @@ export function ShopProvider({ children }) {
 
   const clearCart = useCallback(() => setCart([]), []);
 
+  const isWishlisted = useCallback((productId) => wishlist.some((w) => w.productId === productId), [wishlist]);
+
+  const toggleWishlist = useCallback(
+    (product) => {
+      setWishlist((current) => {
+        if (current.some((w) => w.productId === product.id)) {
+          notify(`${product.name} removed from wishlist`, 'info');
+          return current.filter((w) => w.productId !== product.id);
+        }
+        notify(`${product.name} saved to wishlist`);
+        return [
+          ...current,
+          {
+            productId: product.id,
+            slug: product.slug,
+            name: product.name,
+            price: product.price,
+            compareAt: product.compareAt || null,
+            tagline: product.tagline || '',
+            rating: product.rating || 0,
+            category: product.category,
+            hue: product.hue,
+            stock: product.stock ?? 0
+          }
+        ];
+      });
+    },
+    [notify]
+  );
+
+  const removeFromWishlist = useCallback((productId) => {
+    setWishlist((current) => current.filter((w) => w.productId !== productId));
+  }, []);
+
+  const moveToCart = useCallback(
+    (item) => {
+      addToCart({ id: item.productId, slug: item.slug, name: item.name, price: item.price, category: item.category, hue: item.hue }, 1);
+      setWishlist((current) => current.filter((w) => w.productId !== item.productId));
+    },
+    [addToCart]
+  );
+
   const cartCount = cart.reduce((sum, l) => sum + l.qty, 0);
   const subtotal = cart.reduce((sum, l) => sum + l.price * l.qty, 0);
   const shipping = cart.length === 0 ? 0 : subtotal >= 1500 ? 0 : 60;
@@ -121,6 +177,12 @@ export function ShopProvider({ children }) {
       register,
       logout,
       cart,
+      wishlist,
+      wishlistCount: wishlist.length,
+      isWishlisted,
+      toggleWishlist,
+      removeFromWishlist,
+      moveToCart,
       addToCart,
       setQty,
       removeFromCart,
@@ -132,7 +194,7 @@ export function ShopProvider({ children }) {
       toast,
       notify
     }),
-    [user, ready, login, register, logout, cart, addToCart, setQty, removeFromCart, clearCart, cartCount, subtotal, shipping, toast, notify]
+    [user, ready, login, register, logout, cart, wishlist, isWishlisted, toggleWishlist, removeFromWishlist, moveToCart, addToCart, setQty, removeFromCart, clearCart, cartCount, subtotal, shipping, toast, notify]
   );
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>;

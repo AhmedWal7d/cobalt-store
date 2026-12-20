@@ -8,7 +8,7 @@ import { money, useShop } from '../store.jsx';
 export default function Product() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { addToCart } = useShop();
+  const { addToCart, toggleWishlist, isWishlisted } = useShop();
   const [data, setData] = useState(null);
   const [qty, setQty] = useState(1);
   const [error, setError] = useState('');
@@ -68,7 +68,7 @@ export default function Product() {
           <div className="price-row">
             <span className="price big">{money(product.price)}</span>
             {product.compareAt ? <s>{money(product.compareAt)}</s> : null}
-            {off > 0 ? <span className="badge badge-off">Save {off}%</span> : null}
+            {off > 0 ? <span className="badge-off-inline">Save {off}%</span> : null}
           </div>
 
           <p className={soldOut ? 'stock out' : product.stock <= 15 ? 'stock low' : 'stock'}>
@@ -95,6 +95,17 @@ export default function Product() {
               }}
             >
               Buy now
+            </button>
+            <button
+              type="button"
+              className={`btn btn-ghost wish-toggle ${isWishlisted(product.id) ? 'on' : ''}`}
+              onClick={() => toggleWishlist(product)}
+              aria-pressed={isWishlisted(product.id)}
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3c0 4.8-7.5 9.4-7.5 9.4z" fill={isWishlisted(product.id) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+              </svg>
+              {isWishlisted(product.id) ? 'Saved' : 'Save'}
             </button>
           </div>
 
