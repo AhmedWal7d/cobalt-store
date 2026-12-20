@@ -389,3 +389,4 @@ html[dir='rtl'] .toast { transform: translateX(50%); }
 .credit-links { display: flex; gap: 10px; flex-wrap: wrap; }
 .credit-links a { font-size: 13px; color: #b4553a; text-decoration: none; }
 .credit-links a:hover { text-decoration: underline; }
+.credit-links .credit-license { font-size: 13px; color: #6b6257; }

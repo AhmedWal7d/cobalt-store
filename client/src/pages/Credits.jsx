@@ -31,7 +31,11 @@ export default function Credits() {
                 <a href={c.source} target="_blank" rel="noreferrer noopener">
                   {ar ? 'المصدر على ويكيميديا' : 'Source on Wikimedia'}
                 </a>
-                <a href={c.licenseUrl} target="_blank" rel="noreferrer noopener">{c.license}</a>
+                {c.licenseUrl ? (
+                  <a href={c.licenseUrl} target="_blank" rel="noreferrer noopener">{c.license}</a>
+                ) : (
+                  <span className="credit-license">{c.license}</span>
+                )}
               </div>
             </div>
           </div>
