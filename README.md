@@ -2,7 +2,7 @@
 
 A complete demo store: **Express** REST API + **React** (Vite) storefront served from one Node service, so the API and the shop live at the same URL.
 
-Live: _deployed URL goes here_
+Live: https://cobalt-store-production.up.railway.app
 
 ## What is in it
 
