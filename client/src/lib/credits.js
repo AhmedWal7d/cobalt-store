@@ -485,7 +485,7 @@ export default [
   "file": "rift-desk-mat.jpg",
   "nameEn": "Rift Desk Mat XL",
   "nameAr": "مات ريفت XL",
-  "creator": "FOTO:Fortepan — ID 75701: Adományozó/Donor: Jankó Attila. archive copy at the Wayback Machine",
+  "creator": "Jankó Attila / Fortepan",
   "source": "https://commons.wikimedia.org/wiki/File:School,_blackboard,_wall-bars,_gymnastic_mat,_school_desk,_classroom_Fortepan_75701.jpg",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
@@ -695,7 +695,7 @@ export default [
   "file": "sena-wallet-card.jpg",
   "nameEn": "Sena Wallet Card",
   "nameAr": "كارت سينا واليت",
-  "creator": "Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 20:22, 26 May 2023 (UTC)",
+  "creator": "Donald Trung Quoc Don",
   "source": "https://commons.wikimedia.org/wiki/File:Viva_Wallet_bank_card,_Hillegersberg,_Rotterdam_(2023)_01.jpg",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
