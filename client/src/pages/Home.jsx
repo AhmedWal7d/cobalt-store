@@ -10,6 +10,7 @@ export default function Home() {
   const { t, lang } = useLang();
   const [categories, setCategories] = useState([]);
   const [all, setAll] = useState([]);
+  const [total, setTotal] = useState(0);
   const [heroPick, setHeroPick] = useState(0);
   const [error, setError] = useState('');
 
@@ -20,6 +21,7 @@ export default function Home() {
         if (!alive) return;
         setCategories(cats);
         setAll(res.items);
+        setTotal(res.total || res.items.length);
       })
       .catch((err) => alive && setError(err.message));
     return () => { alive = false; };
@@ -50,7 +52,7 @@ export default function Home() {
             <Link to="/shop?badge=deal" className="btn btn-ghost">{t('hero.cta2')}</Link>
           </div>
           <div className="hero-trust">
-            <span>◆ {all.length} {t('hero.stat1')}</span>
+            <span>◆ {total || all.length} {t('hero.stat1')}</span>
             <span>◆ {categories.length} {t('hero.stat2')}</span>
             <span>◆ 2-5 {t('hero.stat3')}</span>
           </div>
@@ -129,7 +131,7 @@ export default function Home() {
             <Link to="/shop" className="btn btn-ghost">{t('home.allProducts')}</Link>
           </div>
           <div className="editorial-stats">
-            <div><strong>{all.length}</strong><span>{t('home.editorialStat1')}</span></div>
+            <div><strong>{total || all.length}</strong><span>{t('home.editorialStat1')}</span></div>
             <div><strong>{categories.length}</strong><span>{t('home.editorialStat2')}</span></div>
             <div><strong>14</strong><span>{t('home.editorialStat3')}</span></div>
           </div>
