@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api.js';
-import ProductArt from '../components/ProductArt.jsx';
+import ProductArt, { CATEGORY_GLYPH } from '../components/ProductArt.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { catName, money, nameOf, taglineOf, useLang } from '../i18n.jsx';
 
@@ -96,7 +96,7 @@ export default function Home() {
         <div className="cat-grid">
           {categories.map((c) => (
             <Link key={c.slug} to={`/shop?category=${c.slug}`} className="cat-card">
-              <ProductArt hue={c.hue} category={c.slug} compact label={catName(c, lang)} />
+              <ProductArt hue={c.hue} category={c.slug} icon={CATEGORY_GLYPH[c.slug]} compact label={catName(c, lang)} />
               <div>
                 <strong>{catName(c, lang)}</strong>
                 <span className="muted small">{c.count} {t('shop.count')}</span>
