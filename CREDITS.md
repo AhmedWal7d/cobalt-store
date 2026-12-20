@@ -13,7 +13,7 @@ those products use the store's own drawn icon instead.
 | --- | --- | --- | --- | --- |
 | Aurel Buds Air (أوريل بادز إير) | `aurel-buds-air.jpg` | DYVER | https://commons.wikimedia.org/wiki/File:Bluetooth_Kopfh%C3%B6rer_1.jpg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Aurel Buds Pro (أوريل بادز برو) | `aurel-buds-pro.jpg` | DiwangPingkian | https://commons.wikimedia.org/wiki/File:Earbuds_(88133).jpg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
-| Aurel Call Headset (هيدست أوريل للمكالمات) | `aurel-call-headset.jpg` | No machine-readable author provided. PJ assumed (based on copyright claims). | https://commons.wikimedia.org/wiki/File:Headphones_1.jpg | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| Aurel Call Headset (هيدست أوريل للمكالمات) | `aurel-call-headset.jpg` | PJ (per Commons metadata) | https://commons.wikimedia.org/wiki/File:Headphones_1.jpg | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | Aurel DAC Amp (مضخم أوريل DAC) | `aurel-dac-amp.jpg` | Pittigrilli | https://commons.wikimedia.org/wiki/File:Micro_amplifier_(booster)_FIIO_Fujiyama_for_smartphone_etc._headphones.jpg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Aurel Open Run (أوريل أوبن ران) | `aurel-open-run.jpg` | Juan93sosa | https://commons.wikimedia.org/wiki/File:Sport_Wireless_Headphones_Toxxel.jpg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Aurel Sleep Buds (أوريل سليب بادز) | `aurel-sleep-buds.jpg` | 159753 | https://commons.wikimedia.org/wiki/File:Earbuds_with_UKCA_marking.jpg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |

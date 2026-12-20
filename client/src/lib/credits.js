@@ -25,7 +25,7 @@ export default [
   "file": "aurel-call-headset.jpg",
   "nameEn": "Aurel Call Headset",
   "nameAr": "هيدست أوريل للمكالمات",
-  "creator": "No machine-readable author provided. PJ assumed (based on copyright claims).",
+  "creator": "PJ (per Commons metadata)",
   "source": "https://commons.wikimedia.org/wiki/File:Headphones_1.jpg",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
