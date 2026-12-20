@@ -140,7 +140,7 @@ const ICON_RULES = {
   wearables: [[/ring/i, 'ring'], [/band|strap|bracelet|clip|charger|dock|sleep/i, 'band']],
   computing: [[/view|monitor|screen/i, 'monitor'], [/keyboard|mouse|dock|hub|drive|stand/i, 'keyboard']],
   mobile: [[/tab|pad|tablet/i, 'tablet']],
-  gaming: [[/handheld|switch|console|portable/i, 'handheld']],
+  gaming: [[/mech|keyboard|mouse|mat|stand|arm|chair/i, 'keyboard'], [/headset|nova/i, 'headphones'], [/stick/i, 'handheld']],
   'smart-home': [[/bulb|light|lamp|strip/i, 'bulb'], [/cam|camera|doorbell/i, 'camera']]
 };
 
